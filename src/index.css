@@ -1,0 +1,62 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: 245 245 247; --surface: 255 255 255; --surface2: 242 242 247; --line: 229 229 234;
+  --ink: 28 28 30; --muted: 125 125 133; --accent: 0 122 255; --danger: 255 59 48; --success: 52 199 89; --warn: 255 149 0;
+  color-scheme: light;
+}
+.dark {
+  --bg: 28 28 30; --surface: 44 44 46; --surface2: 58 58 60; --line: 72 72 74;
+  --ink: 245 245 247; --muted: 152 152 160; --accent: 10 132 255; --danger: 255 69 58; --success: 48 209 88; --warn: 255 159 10;
+  color-scheme: dark;
+}
+
+@layer base {
+  html, body, #root { height: 100%; }
+  body { @apply bg-bg text-ink font-sans text-[14px] antialiased select-none; overflow: hidden; }
+  input, textarea, [contenteditable], .selectable { user-select: text; }
+  button { @apply cursor-default; }
+  ::selection { background: rgb(var(--accent) / 0.3); }
+  * { scrollbar-width: thin; scrollbar-color: rgb(var(--muted) / 0.35) transparent; }
+  *::-webkit-scrollbar { width: 10px; height: 10px; }
+  *::-webkit-scrollbar-thumb { background: rgb(var(--muted) / 0.3); border-radius: 10px; border: 3px solid transparent; background-clip: content-box; }
+  *::-webkit-scrollbar-thumb:hover { background: rgb(var(--muted) / 0.5); background-clip: content-box; border: 3px solid transparent; }
+  input[type='date'], input[type='time'] { color-scheme: inherit; }
+  :focus-visible { outline: 2px solid rgb(var(--accent) / 0.6); outline-offset: 1px; }
+}
+
+.drag { -webkit-app-region: drag; }
+.no-drag { -webkit-app-region: no-drag; }
+
+@keyframes fadeIn { from { opacity: 0 } to { opacity: 1 } }
+@keyframes popIn { from { opacity: 0; transform: translateY(6px) scale(.98) } to { opacity: 1; transform: none } }
+@keyframes slideUp { from { opacity: 0; transform: translateY(10px) } to { opacity: 1; transform: none } }
+.anim-fade { animation: fadeIn .18s ease-out both; }
+.anim-pop { animation: popIn .2s cubic-bezier(.2,.8,.2,1) both; }
+.anim-page { animation: slideUp .28s cubic-bezier(.2,.8,.2,1) both; }
+@media (prefers-reduced-motion: reduce) { .anim-fade, .anim-pop, .anim-page { animation: none; } }
+
+/* Markdown preview */
+.md { @apply selectable leading-relaxed text-[14.5px]; }
+.md > :first-child { margin-top: 0; }
+.md h1 { @apply text-2xl font-bold mt-5 mb-2; }
+.md h2 { @apply text-xl font-semibold mt-5 mb-2; }
+.md h3 { @apply text-lg font-semibold mt-4 mb-1.5; }
+.md h4, .md h5, .md h6 { @apply font-semibold mt-3 mb-1; }
+.md p { @apply my-2.5; }
+.md ul { @apply list-disc pl-6 my-2.5; }
+.md ol { @apply list-decimal pl-6 my-2.5; }
+.md li { @apply my-0.5; }
+.md a { @apply text-accent underline underline-offset-2 cursor-pointer; }
+.md blockquote { @apply border-l-4 border-line pl-4 my-3 text-muted; }
+.md code { @apply font-mono text-[13px] bg-surface2 rounded px-1.5 py-0.5; }
+.md pre { @apply bg-surface2 rounded-xl p-4 my-3 overflow-x-auto; }
+.md pre code { @apply bg-transparent p-0; }
+.md hr { @apply my-5 border-line; }
+.md table { @apply my-3 border-collapse w-full text-[13.5px]; }
+.md th, .md td { @apply border border-line px-3 py-1.5 text-left; }
+.md th { @apply bg-surface2 font-semibold; }
+.md img { @apply max-w-full rounded-lg; }
+.md input[type='checkbox'] { @apply mr-2; }
